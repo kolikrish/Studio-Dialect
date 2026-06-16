@@ -1,0 +1,158 @@
+/* Spiral Image Tooltip (Yellow Box) */
+.spiral-tooltip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 25;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    width: min-content;
+}
+
+/* Square appears first */
+.tooltip-square {
+    width: 6px;
+    height: 6px;
+    background: var(--studio-yellow);
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.spiral-tooltip.active .tooltip-square {
+    transform: scale(1);
+}
+
+/* Text bar sweeps from left to right */
+.tooltip-text {
+    background: var(--studio-yellow);
+    color: var(--charcoal);
+    padding: 0.15rem 0.6rem;
+    font-family: "PP Neue Montreal", sans-serif;
+    font-size: 0.55rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-bottom: 3px;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.spiral-tooltip.active .tooltip-text {
+    clip-path: inset(0 0 0 0);
+    transition-delay: 0.1s;
+}
+
+.coords {
+    display: flex;
+    align-items: center;
+    font-family: "PP Neue Montreal", Courier, monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--text-color);
+    gap: 2rem;
+}
+
+/* Spiral Image Tooltip (Yellow Box) */
+.menu-btn {
+    position: relative;
+    background: var(--light-grey);
+    color: var(--charcoal);
+    border: none;
+    padding: 0.5rem 3.25rem;
+    font-family: "PP Neue Montreal";
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+    outline: none;
+    z-index: 2;
+}
+
+/* Tracking corner markers for hover state */
+.menu-btn::before,
+.menu-btn::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: -1;
+}
+
+.menu-btn::before {
+    top: -10px;
+    left: -10px;
+    border-top: 2px solid var(--medium-grey);
+    border-left: 2px solid var(--medium-grey);
+    transform: translate(6px, 6px);
+}
+
+.menu-btn::after {
+    bottom: -10px;
+    right: -10px;
+    border-bottom: 2px solid var(--medium-grey);
+    border-right: 2px solid var(--medium-grey);
+    transform: translate(-6px, -6px);
+}
+
+.menu-btn:hover {
+    background: var(--studio-yellow) !important;
+    color: var(--charcoal) !important;
+}
+
+.menu-btn:hover::before {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.menu-btn:hover::after {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.crosshair {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    opacity: 0.6;
+}
+
+.crosshair .v,
+.crosshair .h {
+    position: absolute;
+    background: var(--text-color);
+}
+
+.crosshair .v {
+    top: 0;
+    left: 11px;
+    width: 1px;
+    height: 24px;
+}
+
+.crosshair .h {
+    top: 11px;
+    left: 0;
+    width: 24px;
+    height: 1px;
+}
+
+.ch-left {
+    top: 55vh;
+    left: 30vw;
+}
+
+.ch-right {
+    top: 56vh;
+    right: 30vw;
+}
