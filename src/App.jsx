@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import { Scene } from './components/Scene';
 import { HeroUI } from './components/HeroUI';
 import { About } from './components/About';
+import Navbar from './components/Navbar';
 
 function App() {
   const [lenis, setLenis] = useState(null);
@@ -21,6 +22,7 @@ function App() {
 
   return (
     <div id="app">
+      <Navbar />
       <HeroUI hoveredTitle={hoveredTitle} tooltipRef={tooltipRef}>
         <Scene 
           setHoveredTitle={setHoveredTitle} 

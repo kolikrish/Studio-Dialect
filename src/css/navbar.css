@@ -1,0 +1,218 @@
+/* Premium Navbar Styling */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 4vw;
+    color: var(--text-color);
+    transition: background-color 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
+                backdrop-filter 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
+                color 0.4s ease;
+    background-color: transparent;
+    pointer-events: auto;
+}
+
+/* Scrolled state within Hero (adds dark glassmorphism) */
+.navbar.scrolled {
+    background-color: rgba(23, 23, 23, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Light Theme state (when scrolled to About section) */
+.navbar.light-theme {
+    background-color: rgba(220, 220, 220, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--charcoal);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Left Section: Logo and Brand */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.navbar-logo-wrapper {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.navbar-logo {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.navbar-left:hover .navbar-logo-wrapper {
+    transform: rotate(180deg);
+}
+
+.navbar-brand {
+    font-family: "PP Neue Montreal", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+}
+
+/* Center Section: Navigation Links */
+.navbar-center {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.nav-link {
+    font-family: "PP Neue Montreal", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    display: inline-block;
+    height: 16px;
+    overflow: hidden;
+    line-height: 16px;
+}
+
+.nav-link-inner {
+    display: inline-block;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.nav-link-inner::before {
+    content: attr(data-hover);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    color: var(--studio-yellow);
+    transition: color 0.4s ease;
+}
+
+/* Adjust hover accent for light theme so it remains legible */
+.navbar.light-theme .nav-link-inner::before {
+    color: #0044ff; /* Sleek electric blue accent in light mode */
+}
+
+.nav-link:hover .nav-link-inner {
+    transform: translateY(-100%);
+}
+
+/* Right Section: Interactive Status & Clock */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: "Mono Geist", Courier, monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+}
+
+.navbar-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--studio-yellow);
+    box-shadow: 0 0 8px var(--studio-yellow);
+    animation: status-pulse 2s infinite ease-in-out;
+}
+
+.navbar.light-theme .navbar-status-dot {
+    background-color: #00b33c;
+    box-shadow: 0 0 8px rgba(0, 179, 60, 0.6);
+}
+
+@keyframes status-pulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.9);
+        opacity: 0.4;
+    }
+}
+
+.navbar-status-text {
+    font-weight: 800;
+}
+
+/* Heading Line (Horizontal divider line at the bottom) */
+.navbar-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: draw-line 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    animation-delay: 0.2s;
+    transition: background-color 0.5s ease;
+}
+
+.navbar.light-theme .navbar-line {
+    background-color: rgba(23, 23, 23, 0.12);
+}
+
+@keyframes draw-line {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Responsive Rules */
+@media (max-width: 1000px) {
+    .navbar {
+        height: 65px;
+        padding: 0 5vw;
+    }
+
+    .navbar-center {
+        display: none; /* Hide navigation links on small screens */
+    }
+
+    .navbar-brand {
+        font-size: 0.95rem;
+    }
+
+    .navbar-right {
+        font-size: 0.68rem;
+    }
+}
