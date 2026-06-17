@@ -4,8 +4,8 @@
 }
 
 @font-face {
-    font-family: "PP Neue Montreal";
-    src: url(/fonts/PPNeueMontreal-Regular.woff2);
+    font-family: "Poppins";
+    src: url(/fonts/Poppins-Regular.ttf);
 }
 
 :root {

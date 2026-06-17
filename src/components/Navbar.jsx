@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { PillMenu } from './MenuBtn';
 
 const Navbar = () => {
@@ -116,9 +116,7 @@ const Navbar = () => {
           <PillMenu />
         </div>
       </div>
-      
-      {/* Bottom Horizontal Heading Line */}
-      <div className="navbar-line"></div>
+    
     </nav>
   );
 };
