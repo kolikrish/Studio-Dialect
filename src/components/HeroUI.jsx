@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export const HeroUI = ({ hoveredTitle, tooltipRef, children }) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -51,17 +51,6 @@ export const HeroUI = ({ hoveredTitle, tooltipRef, children }) => {
             </div>
             <button className="menu-btn">[ MENU ]</button>
           </div>
-        </div>
-
-        {/* Grid Overlays */}
-        <div className="grid-vertical"></div>
-        <div className="crosshair ch-left">
-          <div className="v"></div>
-          <div className="h"></div>
-        </div>
-        <div className="crosshair ch-right">
-          <div className="v"></div>
-          <div className="h"></div>
         </div>
       </div>
 
