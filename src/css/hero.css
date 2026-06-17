@@ -26,32 +26,78 @@
     left: 2vw;
     right: 2vw;
     margin: 0;
+    /* background-color: green; */
     margin-top: 13vh;
     padding: 0;
-    text-transform: uppercase;
+    /* text-transform: uppercase; */
+    text-transform: capitalize;
     color: var(--text-color);
     display: flex;
     flex-direction: column;
     z-index: 2;
+    overflow: visible;
 }
 
 .line1,
 .line2 {
+    display: block;
+    width: fit-content;
+    max-width: calc(100% - 0.12em);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.1em 0.06em 0.14em;
+    overflow: visible;
     white-space: nowrap;
     text-align: center;
     font-weight: 750;
     letter-spacing: -0.06em;
-    line-height: 0.6;
+    line-height: 0.82;
+    color: transparent;
+    background: linear-gradient(115deg,
+            #f7f1ff 0%,
+            #dec7ff 22%,
+            #b989ff 44%,
+            #ffffff 55%,
+            #caa4ff 72%,
+            #f5efff 100%);
+    background-size: 240% 240%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    pointer-events: auto;
+    transition: filter 0.35s ease, text-shadow 0.35s ease, transform 0.35s ease;
+    animation: titleGradientFlow 8s ease-in-out infinite;
+}
+
+.line1:hover,
+.line2:hover {
+    filter: brightness(1.16) saturate(1.18);
+    text-shadow: 0 0 18px rgba(202, 164, 255, 0.32),
+        0 0 42px rgba(185, 137, 255, 0.22);
+    transform: translateY(-0.04em);
+    animation-duration: 3.6s;
 }
 
 .line1 {
-    margin-top: 50px;
     font-size: 10.5rem;
+    margin-top: 34px;
 }
 
 .line2 {
-    margin-top: 50px;
-    font-size: 9.5rem;
+    margin-top: 1px;
+    font-size: 9rem;
+}
+
+@keyframes titleGradientFlow {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
 }
 
 /* Background Paragraph (Behind WebGL) */
