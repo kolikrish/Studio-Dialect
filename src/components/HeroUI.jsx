@@ -37,8 +37,11 @@ export const HeroUI = ({ hoveredTitle, tooltipRef, children }) => {
 
         {/* Huge Text */}
         <h1 className="title">
-          <div className="line1">Expert&nbsp;Digital</div>
-          <div className="line2">Production</div>
+          {/* <div className="line1">Expert&nbsp;Digital</div>
+          <div className="line2">Production</div> */}
+
+          <div className="line1">Digital&nbsp;Creation</div>
+          <div className="line2">Crafting </div>
         </h1>
 
         {/* UI Utils Bar */}

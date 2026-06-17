@@ -103,7 +103,7 @@
 /* Background Paragraph (Behind WebGL) */
 .hero-background-content {
     position: absolute;
-    top: -10rem;
+    top: -12rem;
     left: 0;
     width: 100%;
     height: 100%;
@@ -122,8 +122,8 @@
 }
 
 .small-logo {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     background-color: var(--text-color);
     mask: url(/svg/logo.svg) no-repeat center / contain;
     -webkit-mask: url(/svg/logo.svg) no-repeat center / contain;
@@ -131,7 +131,7 @@
 }
 
 .bg-paragraph p {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     line-height: 1.5;
     text-align: center;
     color: var(--text-color);
@@ -142,7 +142,7 @@
 /* UI Utils Bar */
 .hero-ui-bar {
     position: absolute;
-    bottom: 45vh;
+    bottom: 35vh;
     left: 2vw;
     right: 2vw;
     display: flex;
