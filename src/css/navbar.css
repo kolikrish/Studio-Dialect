@@ -5,7 +5,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 95px;
+    height: 110px;
     z-index: 50;
     display: flex;
     flex-direction: column;
@@ -80,44 +80,6 @@
     transition: opacity 0.3s ease;
 }
 
-/* Center Section: Navigation Links */
-.navbar-center {
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-}
-
-.nav-link {
-    font-family: "Poppins", sans-serif;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: inherit;
-    position: relative;
-    display: inline-block;
-    height: 16px;
-    overflow: hidden;
-    line-height: 16px;
-}
-
-.nav-link-inner {
-    display: inline-block;
-    position: relative;
-    transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.nav-link-inner::before {
-    content: attr(data-hover);
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    color: var(--studio-yellow);
-    transition: color 0.4s ease;
-}
-
 /* Adjust hover accent for light theme so it remains legible */
 .navbar.light-theme .nav-link-inner::before {
     color: #0044ff; /* Sleek electric blue accent in light mode */
@@ -136,7 +98,6 @@
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.1em;
-    opacity: 0.85;
 }
 
 .navbar-status-dot {
@@ -170,6 +131,7 @@
 
 .navbar-status-text {
     font-weight: 800;
+    opacity: 0.85;
 }
 
 @keyframes draw-line {

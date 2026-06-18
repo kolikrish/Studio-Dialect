@@ -4,7 +4,6 @@ import { PillMenu } from './MenuBtn';
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [lightTheme, setLightTheme] = useState(false);
-  const [time, setTime] = useState('');
 
   // Scroll listener for dynamic theme changes
   useEffect(() => {
@@ -35,22 +34,6 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Digital clock update
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const seconds = String(now.getSeconds()).padStart(2, '0');
-      setTime(`${hours}:${minutes}:${seconds}`);
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
   const handleLinkClick = (e, targetSelector) => {
     e.preventDefault();
     const targetElement = document.querySelector(targetSelector);
@@ -77,42 +60,8 @@ const Navbar = () => {
           <span className="navbar-brand">DIALECT</span>
         </div>
 
-        {/* Center: Navigation Links */}
-        <div className="navbar-center">
-          <a 
-            href="#work" 
-            className="nav-link"
-            onClick={(e) => handleLinkClick(e, '.hero')}
-          >
-            <span className="nav-link-inner" data-hover="WORK">WORK</span>
-          </a>
-          <a 
-            href="#about" 
-            className="nav-link"
-            onClick={(e) => handleLinkClick(e, '.about')}
-          >
-            <span className="nav-link-inner" data-hover="ABOUT">ABOUT</span>
-          </a>
-          <a 
-            href="#services" 
-            className="nav-link"
-            onClick={(e) => handleLinkClick(e, '.about')}
-          >
-            <span className="nav-link-inner" data-hover="SERVICES">SERVICES</span>
-          </a>
-          <a 
-            href="#contact" 
-            className="nav-link"
-            onClick={(e) => handleLinkClick(e, '.about')}
-          >
-            <span className="nav-link-inner" data-hover="CONTACT">CONTACT</span>
-          </a>
-        </div>
-
         {/* Right: Interactive Controls / Clock */}
         <div className="navbar-right">
-          <span className="navbar-status-dot"></span>
-          <span className="navbar-status-text">TIME: [{time || '00:00:00'}]</span>
           <PillMenu />
         </div>
       </div>

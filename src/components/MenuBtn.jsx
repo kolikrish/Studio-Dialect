@@ -84,18 +84,18 @@ export const PillMenu = () => {
   }, [isOpen]);
 
   return (
-    <div className="relative z-50 h-12 w-12 flex items-center justify-center" ref={menuRef}>
+    <div className="relative z-50 h-8 w-8 flex items-center justify-center" ref={menuRef}>
       <audio ref={clickAudioRef} src="/audio/click.ogg" preload="auto" />
       <Collapsible.Root open={isOpen} onOpenChange={setIsOpen}>
         {/* Animated container with white background */}
         <div
           ref={containerRef}
-          className="absolute top-0 right-0 h-12 w-12 rounded-xl will-change-[height,width,border-radius]"
+          className="absolute top-0 right-0 h-8 w-11 rounded-md will-change-[height,width,border-radius]"
           style={{
             backgroundColor: '#ffffff',
           }}
         >
-          <div className="flex items-center h-12 justify-end relative w-full px-1">
+          <div className="flex items-center h-8 justify-end relative w-full px-1">
             {isOpen && (
               <div className="absolute left-10 top-1/2 -translate-y-1/2 flex items-center gap-1.5 select-none"></div>
             )}
