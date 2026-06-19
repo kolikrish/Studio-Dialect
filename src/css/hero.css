@@ -54,27 +54,27 @@
     line-height: 0.82;
     color: transparent;
     background: linear-gradient(115deg,
-            #f7f1ff 0%,
+            #c8c1d2 0%,
             #dec7ff 22%,
             #b989ff 44%,
             #ffffff 55%,
             #caa4ff 72%,
-            #f5efff 100%);
+            #d5d0dd 100%);
     background-size: 240% 240%;
     background-position: 0% 50%;
     -webkit-background-clip: text;
     background-clip: text;
     pointer-events: auto;
-    transition: filter 0.35s ease, text-shadow 0.35s ease, transform 0.35s ease;
+    transition: filter 0.35s ease, text-shadow 0.45s ease, transform 0.45s ease;
     animation: titleGradientFlow 8s ease-in-out infinite;
 }
 
 .line1:hover,
 .line2:hover {
     filter: brightness(1.16) saturate(1.18);
-    text-shadow: 0 0 18px rgba(202, 164, 255, 0.32),
-        0 0 42px rgba(185, 137, 255, 0.22);
-    transform: translateY(-0.04em);
+    text-shadow: 0 0 10px rgba(202, 164, 255, 0.24),
+        0 0 30px rgba(185, 137, 255, 0.22);
+    /* transform: translateY(-0.04em); */
     animation-duration: 3.6s;
 }
 
