@@ -28,7 +28,7 @@ An immersive creative agency landing page built around a scroll-driven 3D spiral
 | Smooth scroll | Lenis 1.3 |
 | UI primitives | Radix UI (Collapsible) |
 | Routing | React Router DOM 7 |
-| Styling | Custom CSS + Tailwind CSS 4 |
+| Styling | SCSS (nested architecture) + Tailwind CSS 4 |
 | Icons | Lucide React |
 | GLSL | vite-plugin-glsl |
 
@@ -55,14 +55,16 @@ src/
 │   ├── vertexShader.glsl    # Passes world normals/positions to fragment shader
 │   └── fragmentShader.glsl  # Rim/facing falloff + texture sampling
 └── css/
-    ├── main.css             # Imports all other CSS files
-    ├── variables.css        # CSS custom properties (design tokens)
-    ├── base.css             # Reset and base styles
-    ├── hero.css             # Hero section and title styles
-    ├── navbar.css           # Navbar and theme transition styles
-    ├── components.css       # Tooltip, menu, audio button, crosshair styles
-    ├── about.css            # About section styles
-    └── responsive.css       # Mobile/tablet breakpoints
+    ├── style.scss           # Main SCSS file — imports all partials
+    ├── _variables.scss      # SCSS variables (design tokens & colors)
+    ├── _base.scss           # Reset and base styles
+    ├── _hero.scss           # Hero section with nested UI layer, title, and utils bar
+    ├── _navbar.scss         # Navbar with nested container, logo, and status sections
+    ├── _component.scss      # Reusable components (tooltip, menu, audio button, crosshair)
+    ├── _about.scss          # About section styles
+    ├── _responsive.scss     # Mobile/tablet breakpoints
+    ├── main.css             # Compiled CSS output
+    └── variables.css        # Legacy CSS custom properties (deprecated)
 ```
 
 ---
@@ -112,17 +114,58 @@ npm run preview
 
 ---
 
-## Design Tokens
+## Design Tokens & SCSS Variables
 
-The colour palette is defined as CSS custom properties in `src/css/variables.css`:
+All design tokens are now defined as SCSS variables in `src/css/_variables.scss` for better type safety and maintainability:
 
-| Token | Value | Usage |
+| Variable | Value | Usage |
 |---|---|---|
-| `--hero-bg-color` | `#171717` | Hero/dark section background |
-| `--about-bg-color` | `#dcdcdc` | About section background |
-| `--text-color` | `#d2d2d2` | Primary text on dark bg |
-| `--studio-yellow` | `#ddff00` | Accent — tooltips, menu highlights |
-| `--charcoal` | `#171717` | Dark text on light backgrounds |
+| `$hero-bg-color` | `#171717` | Hero/dark section background |
+| `$about-bg-color` | `#dcdcdc` | About section background |
+| `$text-color` | `#d2d2d2` | Primary text on dark backgrounds |
+| `$studio-yellow` | `#ddff00` | Accent — tooltips, menu highlights |
+| `$charcoal` | `#171717` | Dark text on light backgrounds |
+| `$light-grey` | `#e2e2e2` | UI element backgrounds |
+| `$medium-grey` | `#777777` | Secondary UI elements |
+| `$deep-grey` | `#212121` | Dark accents |
+| `$white` | `#ffffff` | Pure white |
+| `$dim-white` | `rgba(255, 255, 255, 0.4)` | Transparent white overlays |
+| `$overlay-black` | `rgba(0, 0, 0, 0.4)` | Black overlays |
+| `$grid-color` | `rgba(255, 255, 255, 0.1)` | Grid line color |
+
+### SCSS Architecture
+
+The stylesheets use **nested SCSS syntax** for better organization and readability:
+
+- `.navbar` — Contains all navbar-related rules (`.navbar-left`, `.navbar-right`, `.navbar-logo-wrapper`, etc.)
+- `.hero` — Contains all hero section rules including `.ui-layer`, `.title`, `.hero-ui-bar`, `.hero-background-content`
+- `.menu-panel` — Uses SCSS parent selector `&` for `.menu-panel-header`, `.menu-panel-link`, `.menu-panel-email`, etc.
+- `.about` — Contains all about section styles with nested child selectors
+- `.spiral-tooltip`, `.menu-btn`, `.ambient-audio-btn` — Component-level nesting for related states and pseudo-elements
+
+Each partial is imported at the top using `@use '_variables.scss' as *;` to ensure all SCSS variables are available throughout the stylesheet.
+
+---
+
+## Styling Guidelines
+
+### Adding New Styles
+
+1. **Use SCSS variables** — Always reference `$color-name` instead of hardcoding hex values
+2. **Nest related selectors** — Keep parent and child rules together using the `&` operator
+3. **Keep partials focused** — Component styles go in `_component.scss`, layout in `_hero.scss`, etc.
+4. **Maintain consistency** — Follow the existing indentation (2 spaces) and naming conventions (BEM-like, e.g., `.menu-panel-link`)
+
+### Class Naming Convention
+
+Classes follow a **BEM-inspired** pattern:
+- Block: `.navbar`, `.menu-btn`, `.spiral-tooltip`
+- Element: `.navbar-left`, `.menu-panel-header`, `.tooltip-text`
+- Modifier: `.navbar.scrolled`, `.navbar.light-theme`, `.menu-btn:hover`
+
+### Responsive Design
+
+All media queries are consolidated in `_responsive.scss` and also nested within component partials where applicable for maintainability.
 
 ---
 
