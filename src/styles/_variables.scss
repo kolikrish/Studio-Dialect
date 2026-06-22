@@ -1,0 +1,24 @@
+@font-face {
+    font-family: "Mono Geist";
+    src: url(/fonts/MonoGeist.woff2);
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url(/fonts/Poppins-Regular.ttf);
+}
+
+// SCSS variables converted from CSS :root variables
+$hero-bg-color: #171717;
+$about-bg-color: #dcdcdc; // Exact match light grey from about images
+$text-color: #d2d2d2;
+$charcoal: #171717;
+$studio-yellow: #ddff00;
+$light-grey: #e2e2e2;
+$medium-grey: #777777;
+$deep-grey: #212121;
+$dark-block: #222222;
+$white: #ffffff;
+$dim-white: rgba(255, 255, 255, 0.4);
+$overlay-black: rgba(0, 0, 0, 0.4);
+$grid-color: rgba(255, 255, 255, 0.1);

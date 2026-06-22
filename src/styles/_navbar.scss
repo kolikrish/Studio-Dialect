@@ -1,3 +1,5 @@
+@use '_variables.scss' as *;
+
 /* Premium Navbar Styling */
 
 .navbar {
@@ -11,7 +13,7 @@
     flex-direction: column;
     justify-content: center;
     padding: 0 4vw;
-    color: var(--text-color);
+    color: $text-color;
     transition: background-color 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
                 backdrop-filter 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
                 color 0.4s ease;
@@ -31,7 +33,7 @@
     background-color: rgba(220, 220, 220, 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    color: var(--charcoal);
+    color: $charcoal;
 }
 
 .navbar-container {
@@ -104,8 +106,8 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: var(--studio-yellow);
-    box-shadow: 0 0 8px var(--studio-yellow);
+    background-color: $studio-yellow;
+    box-shadow: 0 0 8px $studio-yellow;
     animation: status-pulse 2s infinite ease-in-out;
 }
 

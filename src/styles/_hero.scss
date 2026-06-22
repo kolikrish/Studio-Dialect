@@ -1,0 +1,169 @@
+@use '_variables.scss' as *;
+
+.hero {
+    position: relative;
+    height: 180svh;
+    /* height: 180vh; */
+    background-color: $hero-bg-color;
+    overflow: hidden;
+}
+
+/* UI LAYER */
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    /* Stay within viewport height and pinned */
+    z-index: 10;
+    pointer-events: none;
+    /* Crucial: Let pointer events pass to WebGL spiral */
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    position: absolute;
+    left: 2vw;
+    right: 2vw;
+    margin: 0;
+    /* background-color: green; */
+    margin-top: 13vh;
+    padding: 0;
+    /* text-transform: uppercase; */
+    text-transform: capitalize;
+    color: $text-color;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    overflow: visible;
+}
+
+.line1,
+.line2 {
+    display: block;
+    width: fit-content;
+    max-width: calc(100% - 0.12em);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.1em 0.06em 0.14em;
+    overflow: visible;
+    white-space: nowrap;
+    text-align: center;
+    font-weight: 750;
+    letter-spacing: -0.06em;
+    line-height: 0.82;
+    color: transparent;
+    background: linear-gradient(115deg,
+            #c8c1d2 0%,
+            #dec7ff 22%,
+            #b989ff 44%,
+            #ffffff 55%,
+            #caa4ff 72%,
+            #d5d0dd 100%);
+    background-size: 240% 240%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    pointer-events: auto;
+    transition: filter 0.35s ease, text-shadow 0.45s ease, transform 0.45s ease;
+    animation: titleGradientFlow 8s ease-in-out infinite;
+}
+
+.line1:hover,
+.line2:hover {
+    filter: brightness(1.16) saturate(1.18);
+    text-shadow: 0 0 10px rgba(202, 164, 255, 0.24),
+        0 0 30px rgba(185, 137, 255, 0.22);
+    /* transform: translateY(-0.04em); */
+    animation-duration: 3.6s;
+}
+
+.line1 {
+    font-size: 10.5rem;
+    margin-top: 34px;
+}
+
+.line2 {
+    margin-top: 1px;
+    font-size: 9rem;
+}
+
+@keyframes titleGradientFlow {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Background Paragraph (Behind WebGL) */
+.hero-background-content {
+    position: absolute;
+    top: -12rem;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.bg-paragraph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.small-logo {
+    width: 26px;
+    height: 26px;
+    background-color: $text-color;
+    mask: url(/svg/logo.svg) no-repeat center / contain;
+    -webkit-mask: url(/svg/logo.svg) no-repeat center / contain;
+    opacity: 0.8;
+}
+
+.bg-paragraph p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+    color: $text-color;
+    /* Fades behind spiral */
+    font-weight: 500;
+}
+
+/* UI Utils Bar */
+.hero-ui-bar {
+    position: absolute;
+    bottom: 35vh;
+    left: 2vw;
+    right: 2vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    font-family: "Poppins";
+}
+
+.right-utils {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2rem;
+    /* reduced overall gap for divider control */
+}

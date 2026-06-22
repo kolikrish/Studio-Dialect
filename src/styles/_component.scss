@@ -1,0 +1,364 @@
+@use '_variables.scss' as *;
+/* Spiral Image Tooltip (Yellow Box) */
+.spiral-tooltip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 25;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    width: min-content;
+}
+
+.tooltip-square {
+    width: 6px;
+    height: 6px;
+    background: $studio-yellow;
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.spiral-tooltip.active .tooltip-square {
+    transform: scale(1);
+}
+
+/* Text bar sweeps from left to right */
+.tooltip-text {
+    background: $studio-yellow;
+    color: $charcoal;
+    padding: 0.15rem 0.6rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.55rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-bottom: 3px;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.spiral-tooltip.active .tooltip-text {
+    clip-path: inset(0 0 0 0);
+    transition-delay: 0.1s;
+}
+
+.coords {
+    display: flex;
+    align-items: center;
+    font-family: "Poppins", Courier, monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: $text-color;
+    gap: 2rem;
+}
+
+/* Spiral Image Tooltip (Yellow Box) */
+.menu-btn {
+    position: relative;
+    background: $light-grey;
+    color: $charcoal;
+    border: none;
+    padding: 0.5rem 2.5rem;
+    font-family: "Poppins";
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    outline: none;
+    z-index: 2;
+    min-width: 8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tracking corner markers for hover state */
+.menu-btn::before,
+.menu-btn::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: -1;
+}
+
+.menu-btn::before {
+    top: -10px;
+    left: -10px;
+    border-top: 2px solid $medium-grey;
+    border-left: 2px solid $medium-grey;
+    transform: translate(6px, 6px);
+}
+
+.menu-btn::after {
+    bottom: -10px;
+    right: -10px;
+    border-bottom: 2px solid $medium-grey;
+    border-right: 2px solid $medium-grey;
+    transform: translate(-6px, -6px);
+}
+
+.menu-btn:hover {
+    background: $studio-yellow !important;
+    color: $charcoal !important;
+    transform: translateY(-1px);
+}
+
+.menu-btn:hover::before {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.menu-btn:hover::after {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.ambient-audio-btn {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-width: 8.25rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid rgba(210, 210, 210, 0.18);
+    background: rgba(23, 23, 23, 0.78);
+    color: $text-color;
+    backdrop-filter: blur(12px);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.ambient-audio-btn:hover {
+    border-color: rgba(202, 164, 255, 0.62);
+    background: rgba(35, 27, 45, 0.9);
+    color: #f7f1ff;
+    transform: translateY(-2px);
+}
+
+.ambient-audio-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: $medium-grey;
+    box-shadow: 0 0 0 rgba(202, 164, 255, 0);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ambient-audio-btn[aria-pressed="true"] .ambient-audio-dot {
+    background: #caa4ff;
+    box-shadow: 0 0 14px rgba(202, 164, 255, 0.72);
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.88);
+    backdrop-filter: blur(14px);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 3rem;
+}
+
+.menu-panel {
+    width: min(420px, calc(100% - 3rem));
+    max-height: calc(100vh - 4rem);
+    background: rgba(17, 17, 17, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 2rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+.menu-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.menu-panel-meta {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: $studio-yellow;
+}
+
+.menu-panel-close-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: $text-color;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.menu-panel-close-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.05);
+}
+
+.menu-panel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.menu-panel-link {
+    display: block;
+    text-decoration: none;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    color: $text-color;
+}
+
+.menu-panel-link:hover {
+    transform: translateX(0.65rem);
+    background: rgba(221, 255, 0, 0.08);
+    border-color: rgba(221, 255, 0, 0.18);
+}
+
+.menu-panel-link-label {
+    display: block;
+    font-family: "Poppins", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.menu-panel-link-subtitle {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: rgba(210, 210, 210, 0.72);
+}
+
+.menu-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1.25rem;
+}
+
+.menu-panel-email {
+    color: $studio-yellow;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+}
+
+.menu-panel-brand {
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $text-color;
+}
+
+@media (max-width: 720px) {
+    .menu-overlay {
+        justify-content: center;
+        padding: 1.5rem;
+    }
+
+    .menu-panel {
+        width: 100%;
+        max-height: none;
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+    }
+
+    .menu-panel-link {
+        padding: 1rem 1.25rem;
+    }
+
+    .menu-panel-link-label {
+        font-size: 1.6rem;
+    }
+
+    .ambient-audio-btn {
+        right: 1rem;
+        bottom: 1rem;
+        min-width: 7.5rem;
+        padding: 0.58rem 0.75rem;
+        font-size: 0.62rem;
+    }
+}
+
+.crosshair {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    opacity: 0.6;
+}
+
+.crosshair .v,
+.crosshair .h {
+    position: absolute;
+    background: $text-color;
+}
+
+.crosshair .v {
+    top: 0;
+    left: 11px;
+    width: 1px;
+    height: 24px;
+}
+
+.crosshair .h {
+    top: 11px;
+    left: 0;
+    width: 24px;
+    height: 1px;
+}
+
+.ch-left {
+    top: 55vh;
+    left: 30vw;
+}
+
+.ch-right {
+    top: 56vh;
+    right: 30vw;
+}

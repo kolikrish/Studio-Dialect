@@ -1,13 +1,16 @@
+@use '_variables.scss' as *;
+
 .hero {
     position: relative;
     height: 180svh;
     /* height: 180vh; */
-    background-color: var(--hero-bg-color);
+    background-color: $hero-bg-color;
     overflow: hidden;
 }
 
 /* UI LAYER */
-.ui-layer {
+.hero {
+  .ui-layer {
     position: absolute;
     top: 0;
     left: 0;
@@ -31,7 +34,7 @@
     padding: 0;
     /* text-transform: uppercase; */
     text-transform: capitalize;
-    color: var(--text-color);
+    color: $text-color;
     display: flex;
     flex-direction: column;
     z-index: 2;
@@ -124,7 +127,7 @@
 .small-logo {
     width: 26px;
     height: 26px;
-    background-color: var(--text-color);
+    background-color: $text-color;
     mask: url(/svg/logo.svg) no-repeat center / contain;
     -webkit-mask: url(/svg/logo.svg) no-repeat center / contain;
     opacity: 0.8;
@@ -134,7 +137,7 @@
     font-size: 0.95rem;
     line-height: 1.5;
     text-align: center;
-    color: var(--text-color);
+    color: $text-color;
     /* Fades behind spiral */
     font-weight: 500;
 }
@@ -164,4 +167,5 @@
     align-items: center;
     gap: 2rem;
     /* reduced overall gap for divider control */
+}
 }

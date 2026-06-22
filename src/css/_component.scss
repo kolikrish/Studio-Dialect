@@ -1,3 +1,4 @@
+@use '_variables.scss' as *;
 /* Spiral Image Tooltip (Yellow Box) */
 .spiral-tooltip {
     position: fixed;
@@ -13,11 +14,10 @@
     width: min-content;
 }
 
-/* Square appears first */
 .tooltip-square {
     width: 6px;
     height: 6px;
-    background: var(--studio-yellow);
+    background: $studio-yellow;
     transform: scale(0);
     transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
 }
@@ -28,8 +28,8 @@
 
 /* Text bar sweeps from left to right */
 .tooltip-text {
-    background: var(--studio-yellow);
-    color: var(--charcoal);
+    background: $studio-yellow;
+    color: $charcoal;
     padding: 0.15rem 0.6rem;
     font-family: "Poppins", sans-serif;
     font-size: 0.55rem;
@@ -54,15 +54,15 @@
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.1em;
-    color: var(--text-color);
+    color: $text-color;
     gap: 2rem;
 }
 
 /* Spiral Image Tooltip (Yellow Box) */
 .menu-btn {
     position: relative;
-    background: var(--light-grey);
-    color: var(--charcoal);
+    background: $light-grey;
+    color: $charcoal;
     border: none;
     padding: 0.5rem 2.5rem;
     font-family: "Poppins";
@@ -96,22 +96,22 @@
 .menu-btn::before {
     top: -10px;
     left: -10px;
-    border-top: 2px solid var(--medium-grey);
-    border-left: 2px solid var(--medium-grey);
+    border-top: 2px solid $medium-grey;
+    border-left: 2px solid $medium-grey;
     transform: translate(6px, 6px);
 }
 
 .menu-btn::after {
     bottom: -10px;
     right: -10px;
-    border-bottom: 2px solid var(--medium-grey);
-    border-right: 2px solid var(--medium-grey);
+    border-bottom: 2px solid $medium-grey;
+    border-right: 2px solid $medium-grey;
     transform: translate(-6px, -6px);
 }
 
 .menu-btn:hover {
-    background: var(--studio-yellow) !important;
-    color: var(--charcoal) !important;
+    background: $studio-yellow !important;
+    color: $charcoal !important;
     transform: translateY(-1px);
 }
 
@@ -138,7 +138,7 @@
     padding: 0.65rem 0.9rem;
     border: 1px solid rgba(210, 210, 210, 0.18);
     background: rgba(23, 23, 23, 0.78);
-    color: var(--text-color);
+    color: $text-color;
     backdrop-filter: blur(12px);
     font-family: "Poppins", sans-serif;
     font-size: 0.68rem;
@@ -160,7 +160,7 @@
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 50%;
-    background: var(--medium-grey);
+    background: $medium-grey;
     box-shadow: 0 0 0 rgba(202, 164, 255, 0);
     transition: background 0.25s ease, box-shadow 0.25s ease;
 }
@@ -207,13 +207,13 @@
     font-size: 0.75rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--studio-yellow);
+    color: $studio-yellow;
 }
 
 .menu-panel-close-btn {
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.16);
-    color: var(--text-color);
+    color: $text-color;
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
@@ -243,7 +243,7 @@
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.06);
     transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    color: var(--text-color);
+    color: $text-color;
 }
 
 .menu-panel-link:hover {
@@ -281,7 +281,7 @@
 }
 
 .menu-panel-email {
-    color: var(--studio-yellow);
+    color: $studio-yellow;
     font-family: "Poppins", sans-serif;
     font-size: 0.8rem;
     letter-spacing: 0.16em;
@@ -293,7 +293,110 @@
     font-size: 1rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--text-color);
+    color: $text-color;
+}
+
+.menu-panel {
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &-meta {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: $studio-yellow;
+  }
+
+  &-close-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: $text-color;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease;
+  }
+
+  &-close-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.05);
+  }
+
+  &-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  &-link {
+    display: block;
+    text-decoration: none;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    color: $text-color;
+  }
+
+  &-link:hover {
+    transform: translateX(0.65rem);
+    background: rgba(221, 255, 0, 0.08);
+    border-color: rgba(221, 255, 0, 0.18);
+  }
+
+  &-link-label {
+    display: block;
+    font-family: "Poppins", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  &-link-subtitle {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: rgba(210, 210, 210, 0.72);
+  }
+
+  &-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1.25rem;
+  }
+
+  &-email {
+    color: $studio-yellow;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+  }
+
+  &-brand {
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $text-color;
+  }
 }
 
 @media (max-width: 720px) {
@@ -336,7 +439,7 @@
 .crosshair .v,
 .crosshair .h {
     position: absolute;
-    background: var(--text-color);
+    background: $text-color;
 }
 
 .crosshair .v {
